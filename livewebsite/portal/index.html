@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Artist Portal — Oria Records</title>
+  <meta name="description" content="Exclusive artist and royalty portal for Oria Records collaborators. Track estimated earnings and releases." />
+  
+  <!-- Favicon & PWA Manifest -->
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/blacklogo.png" />
+  <link rel="manifest" href="/portal/manifest.json" />
+  <meta name="theme-color" content="#0e0e11" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Oria Portal" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet" />
+
+  <!-- Custom Cursor & Portal Styling -->
+  <link rel="stylesheet" href="/assets/cursor.css" />
+  <link rel="stylesheet" href="/portal/css/portal.css?v=4.0" />
+
+  <!-- Firebase v10 Compat CDN (Lightweight, No Bundler Needed) -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="portal-nav">
+    <a href="/portal/" class="portal-brand">
+      <img src="/assets/blacklogo.png" alt="Oria Records" />
+      <span class="portal-brand-text">Oria Records</span>
+      <span class="portal-badge">Portal</span>
+    </a>
+
+    <div class="portal-nav-actions" id="nav-user-actions" style="display: none;">
+      <div class="user-pill">
+        <img src="/assets/favicon.png" id="nav-user-avatar" class="user-avatar-mini" alt="Profile" />
+        <span id="nav-user-name">Artist</span>
+      </div>
+      <a href="/portal/admin/" id="nav-admin-link" style="display:none; font-family:var(--font-hero); font-size:0.55rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--accent); text-decoration:none;">Admin Panel</a>
+      <button type="button" class="btn-nav-logout" id="btn-logout">Sign Out</button>
+    </div>
+  </nav>
+
+  <!-- MAIN WRAPPER -->
+  <div class="portal-container">
+
+    <!-- 1. LOGIN VIEW (Active when not authenticated) -->
+    <div id="view-login" class="auth-wrapper">
+      <div class="auth-card">
+        <h1 class="auth-title">Oria Portal</h1>
+
+        <div id="login-error-alert" class="auth-error-alert"></div>
+
+        <form id="form-login" class="auth-form" style="margin-top: 1rem;">
+          <div class="form-group">
+            <label for="login-email" class="form-label">
+              Email <span class="req">*</span>
+            </label>
+            <input type="email" id="login-email" class="form-input" placeholder="Email" required autocomplete="username" />
+          </div>
+
+          <div class="form-group">
+            <label for="login-password" class="form-label">
+              Password <span class="req">*</span>
+            </label>
+            <input type="password" id="login-password" class="form-input" placeholder="••••••••••••" required autocomplete="current-password" />
+            <div style="text-align: right; margin-top: 0.3rem;">
+              <a href="mailto:mgmt@oriarecords.com?subject=Oria%20Panel%20-%20Password%20Recovery" id="btn-forgot-password" target="_blank" style="font-size: 0.78rem; color: var(--muted); text-decoration: underline;">Forgot password?</a>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary" id="btn-submit-login">
+            Access Dashboard →
+          </button>
+        </form>
+
+        <p class="auth-footer-note" style="margin-top: 1.8rem;">
+          By signing in, you agree to our <a href="/portal/terms/" target="_blank">Terms &amp; Conditions</a> and <a href="/portal/privacy/" target="_blank">Privacy Policy</a>.
+        </p>
+      </div>
+    </div>
+
+    <!-- 2. ARTIST DASHBOARD VIEW (Active when authenticated as artist or admin) -->
+    <div id="view-dashboard" style="display: none;">
+      
+      <!-- Artist Profile & Verification Header -->
+      <header class="artist-header-card">
+        <div class="artist-avatar-wrapper">
+          <img src="/assets/favicon.png" id="artist-avatar" class="artist-avatar-large" alt="Artist Avatar" />
+          <button type="button" class="avatar-upload-btn" id="btn-upload-avatar" title="Upload Profile Picture" aria-label="Upload profile picture">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+              <circle cx="12" cy="13" r="4"></circle>
+            </svg>
+          </button>
+          <input type="file" id="avatar-file-input" accept="image/*" style="display:none;" />
+        </div>
+        <div class="artist-info-group">
+          <p class="artist-role-tag">Welcome</p>
+          <h1 class="artist-name-title" style="display: flex; align-items: center; gap: 0.2rem;">
+            <span id="artist-name">Artist Name</span>
+            <span id="artist-verified-tick" class="verified-tick" style="display:none;" title="Verified Artist">✓</span>
+          </h1>
+          <p id="avatar-upload-status" style="font-size:0.75rem; color:var(--muted); margin-top:0.35rem; display:none;"></p>
+        </div>
+      </header>
+
+      <!-- Key Metrics Stats Row -->
+      <section class="stats-grid">
+        <!-- Card 1: Lifetime Earnings -->
+        <div class="stat-card">
+          <div class="stat-card-header">
+            <span class="stat-label">Lifetime Earnings</span>
+            <div class="info-tooltip-wrap">
+              <button type="button" class="info-tooltip-btn" aria-label="Information about Lifetime Earnings">i</button>
+              <div class="info-tooltip-box">
+                This is the total amount of income received and paid into your account, including possible income that may have been paid through different means: e.g., automatic payments from the distributor or previously mentioned agreements. Pending withdrawable earnings are not included
+              </div>
+            </div>
+          </div>
+          <span class="stat-value" id="stat-lifetime-earnings">€0.00</span>
+          <span class="stat-note">Total historical royalties generated</span>
+        </div>
+
+        <!-- Card 2: Withdrawable Earnings -->
+        <div class="stat-card">
+          <div class="stat-card-header">
+            <span class="stat-label">Withdrawable Earnings</span>
+            <div class="info-tooltip-wrap">
+              <button type="button" class="info-tooltip-btn" aria-label="Information about Withdrawable Earnings">i</button>
+              <div class="info-tooltip-box">
+                This is the corresponding amount that has not yet been disbursed and is available for withdrawal. Payment will be made using the agreed payment method. You can request modifications or further information at mgmt@oriarecords.com
+              </div>
+            </div>
+          </div>
+          <span class="stat-value highlight" id="stat-withdrawable-earnings">€0.00</span>
+          <span class="stat-note">Available for quarterly payout</span>
+          <div class="next-payout-indicator">
+            <span class="payout-dot"></span>
+            <span>Next scheduled payout: <strong id="next-payout-date">Calculating...</strong></span>
+          </div>
+        </div>
+
+        <!-- Card 3: Last Updated -->
+        <div class="stat-card">
+          <div class="stat-card-header">
+            <span class="stat-label">Last Updated</span>
+            <div class="info-tooltip-wrap">
+              <button type="button" class="info-tooltip-btn" aria-label="Information about Last Data Update">i</button>
+              <div class="info-tooltip-box">
+                Last data update. This dashboard is typically updated each time a transfer is received for your share. You can request further information at mgmt@oriarecords.com
+              </div>
+            </div>
+          </div>
+          <span class="stat-value" id="stat-last-update" style="font-size: 1.25rem; color: var(--text);">Recently</span>
+          <span class="stat-note">Latest statement refresh</span>
+        </div>
+      </section>
+
+      <!-- Royalties Breakdown Table -->
+      <section>
+        <div class="section-headline">
+          <h3>Catalog Royalties Breakdown</h3>
+          <span style="font-size: 0.75rem; color: var(--muted);">Currency: EUR (€)</span>
+        </div>
+
+        <div class="royalties-table-wrap">
+          <table class="royalties-table">
+            <thead>
+              <tr>
+                <th>Song / Release</th>
+                <th>Accounting Period</th>
+                <th>Estimated Share</th>
+                <th>Last Updated</th>
+              </tr>
+            </thead>
+            <tbody id="royalties-table-body">
+              <!-- Injected by artist.js -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Subtle Legal Disclaimer -->
+        <p style="font-size: 0.74rem; color: var(--muted); margin-top: 1.8rem; text-align: center; line-height: 1.5;">
+          All displayed earnings represent preliminary estimations subject to final distributor reconciliation. See <a href="/portal/terms/" target="_blank" style="color:var(--text); text-decoration:underline;">Terms &amp; Conditions</a>.
+        </p>
+      </section>
+
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="portal-footer">
+    <ul class="portal-footer-links">
+      <li><a href="/portal/terms/">Terms &amp; Conditions</a></li>
+      <li><a href="/portal/privacy/">Privacy Policy</a></li>
+      <li><a href="#" onclick="window.openCookiePreferences(); return false;">Cookie Preferences</a></li>
+      <li><a href="/">Back to Main Site</a></li>
+    </ul>
+    <p>&copy; 2026 Oria Records. All rights reserved. Portal is a proprietary platform for authorized artists.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="/portal/js/firebase-config.js"></script>
+  <script src="/portal/js/inapp-escape.js"></script>
+  <script src="/portal/js/cookie-consent.js"></script>
+  <script src="/portal/js/pwa.js"></script>
+  <script src="/portal/js/auth.js"></script>
+  <script src="/portal/js/artist.js?v=4.0"></script>
+  <script src="/assets/cursor.js"></script>
+
+  <script>
+    // Main UI Router & State Handler
+    document.addEventListener('DOMContentLoaded', () => {
+      const viewLogin = document.getElementById('view-login');
+      const viewDashboard = document.getElementById('view-dashboard');
+      const navActions = document.getElementById('nav-user-actions');
+      const navUserName = document.getElementById('nav-user-name');
+      const navUserAvatar = document.getElementById('nav-user-avatar');
+      const navAdminLink = document.getElementById('nav-admin-link');
+      const loginForm = document.getElementById('form-login');
+      const loginErrorAlert = document.getElementById('login-error-alert');
+      const btnLogout = document.getElementById('btn-logout');
+
+      // 1. Listen for Authentication Changes
+      OriaAuth.onAuthStateChanged((user) => {
+        if (user) {
+          viewLogin.style.display = 'none';
+          viewDashboard.style.display = 'block';
+          navActions.style.display = 'flex';
+          navUserName.textContent = user.displayName;
+          if (user.avatarUrl) navUserAvatar.src = user.avatarUrl;
+
+          // If Admin, show link to /portal/admin/
+          if (user.role === 'admin') {
+            navAdminLink.style.display = 'inline-block';
+          } else {
+            navAdminLink.style.display = 'none';
+          }
+
+          // Load artist data
+          OriaArtist.loadArtistData(user);
+        } else {
+          viewLogin.style.display = 'flex';
+          viewDashboard.style.display = 'none';
+          navActions.style.display = 'none';
+        }
+      });
+
+      // 2. Login Form Submission
+      loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('login-email').value.trim();
+        const password = document.getElementById('login-password').value;
+        const submitBtn = document.getElementById('btn-submit-login');
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Verifying...';
+        loginErrorAlert.classList.remove('show');
+
+        try {
+          await OriaAuth.signIn(email, password);
+        } catch (err) {
+          console.error('Login error:', err);
+          loginErrorAlert.style.background = 'var(--danger-soft)';
+          loginErrorAlert.style.borderColor = 'rgba(239, 68, 68, 0.3)';
+          loginErrorAlert.style.color = 'var(--danger)';
+          loginErrorAlert.textContent = 'Incorrect email or password.';
+          loginErrorAlert.classList.add('show');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Access Dashboard →';
+        }
+      });
+
+      // 3. Forgot Password Handler
+      const btnForgot = document.getElementById('btn-forgot-password');
+      if (btnForgot) {
+        btnForgot.addEventListener('click', (e) => {
+          loginErrorAlert.style.background = 'var(--accent-soft)';
+          loginErrorAlert.style.borderColor = 'rgba(255, 60, 0, 0.3)';
+          loginErrorAlert.style.color = 'var(--text)';
+          loginErrorAlert.textContent = 'Please contact mgmt@oriarecords.com with your registered email to retrieve your password.';
+          loginErrorAlert.classList.add('show');
+        });
+      }
+
+      // 4. Logout
+      btnLogout.addEventListener('click', async () => {
+        await OriaAuth.signOut();
+        window.location.reload();
+      });
+    });
+  </script>
+</body>
+</html>

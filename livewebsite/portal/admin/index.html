@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Admin Dashboard — Oria Records Portal</title>
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet" />
+
+  <!-- Styling with cache buster -->
+  <link rel="stylesheet" href="/assets/cursor.css" />
+  <link rel="stylesheet" href="/portal/css/portal.css?v=4.0" />
+
+  <!-- Firebase v10 Compat CDN -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="portal-nav">
+    <a href="/portal/admin/" class="portal-brand">
+      <img src="/assets/blacklogo.png" alt="Oria Records" />
+      <span class="portal-brand-text">Oria Records</span>
+      <span class="portal-badge" style="background:rgba(0,0,0,0.06); color:var(--text); border-color:var(--border);">Admin</span>
+    </a>
+
+    <div class="portal-nav-actions">
+      <a href="/portal/" id="nav-artist-view" style="font-family:var(--font-hero); font-size:0.55rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--muted); text-decoration:none;">&larr; Artist View</a>
+      <button type="button" class="btn-nav-logout" id="btn-admin-logout">Sign Out</button>
+    </div>
+  </nav>
+
+  <!-- CONTAINER -->
+  <div class="portal-container">
+
+    <!-- ACCESS DENIED STATE (Shown if not admin) -->
+    <div id="admin-unauthorized" style="display:none; text-align:center; padding: 5rem 1rem;">
+      <p class="artist-role-tag">Access Restricted</p>
+      <h1 class="auth-title" style="margin-bottom: 1rem;">Administrator Only</h1>
+      <p class="auth-desc" style="max-width: 480px; margin: 0 auto 2rem; color:var(--muted);">
+        You must be signed in with an administrator account to manage artists and royalties.
+      </p>
+      <a href="/portal/" class="btn-primary" style="max-width: 240px; margin: 0 auto; text-decoration:none;">Go to Login &rarr;</a>
+    </div>
+
+    <!-- ADMIN CONTENT -->
+    <div id="admin-content" style="display:none;">
+
+      <div style="margin-bottom: 2rem;">
+        <p class="artist-role-tag">Management Console</p>
+        <h1 class="artist-name-title">Control Center</h1>
+        <p style="color:var(--muted); font-size:0.88rem;">
+          Manage artists, inspect assigned passwords, adjust earnings, and maintain royalty statements.
+        </p>
+      </div>
+
+      <!-- TABS -->
+      <div class="admin-tabs" id="admin-tabs-bar">
+        <button type="button" class="admin-tab-btn active" data-tab="artists">Artists Catalog</button>
+        <button type="button" class="admin-tab-btn" data-tab="create">New Artist Account</button>
+        <button type="button" class="admin-tab-btn" data-tab="royalties">Assign Royalties</button>
+      </div>
+
+      <!-- TAB 1: ARTISTS LIST -->
+      <div id="tab-pane-artists" class="admin-tab-pane">
+        <div class="admin-panel-card">
+          <div class="section-headline">
+            <h3>Registered Artists</h3>
+            <button type="button" class="btn-primary" onclick="document.querySelector('[data-tab=\'create\']').click()" style="width:auto; margin:0; padding:0.5rem 1rem; font-size:0.55rem;">+ New Artist</button>
+          </div>
+          <p style="font-size:0.78rem; color:var(--muted); margin-bottom:1.2rem;">
+            Click on any artist row below to open their complete profile, view their password, adjust lifetime/withdrawable earnings, or delete their account.
+          </p>
+          <div class="royalties-table-wrap" style="box-shadow:none; border-radius:var(--radius-sm);">
+            <table class="royalties-table">
+              <thead>
+                <tr>
+                  <th>Artist Profile</th>
+                  <th>Password</th>
+                  <th>Verified Status</th>
+                  <th>Account</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-artists-tbody">
+                <!-- Injected by admin.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: CREATE ARTIST -->
+      <div id="tab-pane-create" class="admin-tab-pane" style="display:none;">
+        <div class="admin-panel-card" style="max-width: 720px;">
+          <h3 style="font-family:var(--font-hero); font-size:1rem; text-transform:uppercase; margin-bottom:0.5rem;">Create Artist Profile</h3>
+          <p style="font-size:0.85rem; color:var(--muted); margin-bottom:1.8rem;">
+            Artists cannot register by themselves. Create their credentials here and share them securely.
+          </p>
+
+          <div id="create-artist-feedback" class="auth-error-alert" style="margin-bottom:1.2rem;"></div>
+
+          <form id="create-artist-form" class="auth-form">
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="new-artist-name" class="form-label">Full Artist / Project Name <span class="req">*</span></label>
+                <input type="text" id="new-artist-name" class="form-input" placeholder="e.g. PertiMol" required />
+              </div>
+
+              <div class="form-group">
+                <label for="new-artist-email" class="form-label">Artist Login Email <span class="req">*</span></label>
+                <input type="email" id="new-artist-email" class="form-input" placeholder="artist@domain.com" required autocomplete="off" />
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="new-artist-password" class="form-label">Initial Password <span class="req">*</span></label>
+                <input type="text" id="new-artist-password" class="form-input" placeholder="Temporary password" required />
+              </div>
+
+              <div class="form-group">
+                <label for="new-artist-avatar" class="form-label">Avatar Image URL (Optional — artist can upload themselves)</label>
+                <input type="url" id="new-artist-avatar" class="form-input" placeholder="https://.../avatar.jpg" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Verification Status</label>
+              <div class="checkbox-group">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="new-artist-verified" checked />
+                  <span>Verified Artist (Blue Tick ✓)</span>
+                </label>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary" style="margin-top:1rem;">Create Artist Account →</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- TAB 3: ASSIGN ROYALTIES -->
+      <div id="tab-pane-royalties" class="admin-tab-pane" style="display:none;">
+        <div class="admin-panel-card" style="max-width: 720px;">
+          <h3 style="font-family:var(--font-hero); font-size:1rem; text-transform:uppercase; margin-bottom:0.5rem;">Assign / Update Royalties</h3>
+          <p style="font-size:0.85rem; color:var(--muted); margin-bottom:1.2rem;">
+            Record track royalties statement. Figures appear directly inside the artist's private portal.
+          </p>
+
+          <div class="legal-callout" style="border-left-color:var(--text); margin-bottom:1.5rem; font-size:0.82rem; background:var(--surface);">
+            <strong>Notice:</strong> The amount entered here is the exact total estimated amount the artist will see on their screen. It replaces any previous amount (it is NOT cumulative).
+          </div>
+
+          <div id="assign-royalties-feedback" class="auth-error-alert" style="margin-bottom:1.2rem;"></div>
+
+          <form id="assign-royalties-form" class="auth-form">
+            <div class="form-group">
+              <label for="royalty-artist-select" class="form-label">Select Collaborator <span class="req">*</span></label>
+              <select id="royalty-artist-select" class="form-input" required>
+                <!-- Populated dynamically -->
+              </select>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="royalty-song-title" class="form-label">Track Title <span class="req">*</span></label>
+                <input type="text" id="royalty-song-title" class="form-input" placeholder="e.g. Skylines" required />
+              </div>
+
+              <div class="form-group">
+                <label for="royalty-release-id" class="form-label">Catalog / Release ID</label>
+                <input type="text" id="royalty-release-id" class="form-input" placeholder="e.g. ORIA-006" />
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="royalty-period" class="form-label">Accounting Period <span class="req">*</span></label>
+                <input type="text" id="royalty-period" class="form-input" placeholder="e.g. Q1 2026 (Jan - Mar)" required />
+              </div>
+
+              <div class="form-group">
+                <label for="royalty-amount" class="form-label">Estimated Royalties (€ EUR) <span class="req">*</span></label>
+                <input type="number" step="0.01" min="0" id="royalty-amount" class="form-input" placeholder="0.00" required />
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="royalty-statement-date" class="form-label">Statement Date (Optional)</label>
+                <input type="date" id="royalty-statement-date" class="form-input" />
+              </div>
+
+              <div class="form-group">
+                <label for="royalty-cover-url" class="form-label">Artwork / Cover Image URL (Optional)</label>
+                <input type="url" id="royalty-cover-url" class="form-input" placeholder="https://.../cover.jpg" />
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary" style="margin-top:1rem;">Record Royalties →</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- TAB 4: ARTIST DETAIL VIEW (Clean dedicated view) -->
+      <div id="tab-pane-detail" class="admin-tab-pane" style="display:none;">
+        <button type="button" class="btn-primary" onclick="OriaAdmin.backToCatalog()" style="width:auto; margin-bottom:1.5rem; padding:0.5rem 1rem; font-size:0.55rem;">
+          &larr; Back to Artists Catalog
+        </button>
+
+        <div class="admin-panel-card">
+          <!-- Artist Header & Delete Button -->
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1.2rem; margin-bottom:1.8rem; padding-bottom:1.4rem; border-bottom:1px solid var(--border);">
+            <div style="display:flex; align-items:center; gap:1rem;">
+              <img src="/assets/favicon.png" id="detail-artist-avatar" style="width:64px; height:64px; border-radius:50%; object-fit:cover; border:1px solid var(--border);" onerror="this.src='/assets/favicon.png'" />
+              <div>
+                <h2 style="font-family:var(--font-hero); font-size:1.4rem; text-transform:uppercase; display:flex; align-items:center; gap:0.45rem;">
+                  <span id="detail-artist-name">Artist Name</span>
+                  <span id="detail-artist-tick" class="verified-tick" style="display:none;" title="Verified">✓</span>
+                </h2>
+                <p id="detail-artist-email" style="font-size:0.85rem; color:var(--muted); margin-top:0.2rem;">artist@email.com</p>
+              </div>
+            </div>
+
+            <button type="button" class="btn-danger" id="detail-delete-artist-btn">
+              🗑 Delete Artist Account
+            </button>
+          </div>
+
+          <!-- Password Lookup Box -->
+          <div style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-sm); padding:1rem 1.2rem; margin-bottom:2rem;">
+            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.8rem;">
+              <div>
+                <span style="font-family:var(--font-hero); font-size:0.52rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--muted); display:block; margin-bottom:0.25rem;">Assigned Password (For Artist Support)</span>
+                <span id="detail-artist-password" style="font-family:monospace; font-size:1.1rem; font-weight:700; color:var(--text);">••••••••</span>
+              </div>
+              <button type="button" class="btn-copy-mini" id="detail-copy-pwd-btn">Copy Password</button>
+            </div>
+          </div>
+
+          <!-- Overall Earnings Configuration (Lifetime & Withdrawable) -->
+          <div style="background:#ffffff; border:1px solid var(--border); border-radius:var(--radius-sm); padding:1.5rem; margin-bottom:2rem;">
+            <h3 style="font-family:var(--font-hero); font-size:0.82rem; letter-spacing:0.15em; text-transform:uppercase; margin-bottom:0.4rem;">
+              Dashboard Earnings Balances
+            </h3>
+            <p style="font-size:0.8rem; color:var(--muted); margin-bottom:1.2rem;">
+              Set the exact values that will be displayed in the artist's main dashboard stat cards.
+            </p>
+
+            <div id="detail-earnings-feedback" class="auth-error-alert" style="margin-bottom:1rem;"></div>
+
+            <form id="detail-earnings-form" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)) auto; gap:1rem; align-items:flex-end;">
+              <div class="form-group">
+                <label class="form-label" style="font-size:0.55rem;">Lifetime Earnings (€) <span class="req">*</span></label>
+                <input type="number" step="0.01" min="0" id="detail-input-lifetime" class="form-input" placeholder="0.00" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" style="font-size:0.55rem;">Withdrawable Earnings (€) <span class="req">*</span></label>
+                <input type="number" step="0.01" min="0" id="detail-input-withdrawable" class="form-input" placeholder="0.00" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" style="font-size:0.55rem;">Statement Date (Manual)</label>
+                <input type="date" id="detail-input-statement-date" class="form-input" />
+              </div>
+              <button type="submit" class="btn-primary" style="margin:0; padding:0.85rem 1.4rem; font-size:0.58rem;">
+                Save Balances
+              </button>
+            </form>
+          </div>
+
+          <!-- Collaborated Tracks List -->
+          <div style="margin-bottom:2rem;">
+            <div class="section-headline">
+              <h3>Collaborated Tracks &amp; Statements</h3>
+            </div>
+            <div class="royalties-table-wrap" style="box-shadow:none; border-radius:var(--radius-sm);">
+              <table class="royalties-table">
+                <thead>
+                  <tr>
+                    <th>Song Title</th>
+                    <th>Period</th>
+                    <th>Estimated Amount</th>
+                    <th>Last Update</th>
+                  </tr>
+                </thead>
+                <tbody id="detail-tracks-tbody">
+                  <!-- Injected by admin.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Quick Add / Update Royalties for this Artist -->
+          <div style="border-top:1px solid var(--border); padding-top:1.8rem;">
+            <h4 style="font-family:var(--font-hero); font-size:0.75rem; letter-spacing:0.15em; text-transform:uppercase; margin-bottom:0.4rem;">
+              Add Track Statement
+            </h4>
+            <p style="font-size:0.78rem; color:var(--muted); margin-bottom:1.2rem;">
+              The amount entered replaces previous statement (not cumulative).
+            </p>
+            <form id="detail-quick-royalty-form" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)) auto; gap:0.8rem; align-items:flex-end;">
+              <div class="form-group">
+                <label class="form-label" style="font-size:0.5rem;">Track Title <span class="req">*</span></label>
+                <input type="text" id="detail-q-title" class="form-input" placeholder="Title" required style="padding:0.6rem 0.8rem; font-size:0.85rem;" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" style="font-size:0.5rem;">Period <span class="req">*</span></label>
+                <input type="text" id="detail-q-period" class="form-input" placeholder="Q1 2026" required style="padding:0.6rem 0.8rem; font-size:0.85rem;" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" style="font-size:0.5rem;">Estimated (€) <span class="req">*</span></label>
+                <input type="number" step="0.01" min="0" id="detail-q-amount" class="form-input" placeholder="0.00" required style="padding:0.6rem 0.8rem; font-size:0.85rem;" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" style="font-size:0.5rem;">Statement Date</label>
+                <input type="date" id="detail-q-date" class="form-input" style="padding:0.6rem 0.8rem; font-size:0.85rem;" />
+              </div>
+              <button type="submit" class="btn-primary" style="margin:0; padding:0.65rem 1rem; font-size:0.55rem;">Save Statement</button>
+            </form>
+            <div id="detail-quick-feedback" class="auth-error-alert" style="margin-top:0.8rem;"></div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="/portal/js/firebase-config.js"></script>
+  <script src="/portal/js/auth.js"></script>
+  <script src="/portal/js/admin.js?v=4.0"></script>
+  <script src="/assets/cursor.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const unauthorizedView = document.getElementById('admin-unauthorized');
+      const contentView = document.getElementById('admin-content');
+      const logoutBtn = document.getElementById('btn-admin-logout');
+
+      // Check admin status
+      OriaAuth.onAuthStateChanged((user) => {
+        if (!user || user.role !== 'admin') {
+          unauthorizedView.style.display = 'block';
+          contentView.style.display = 'none';
+        } else {
+          unauthorizedView.style.display = 'none';
+          contentView.style.display = 'block';
+          OriaAdmin.initAdminView();
+        }
+      });
+
+      // Tab navigation
+      document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('.admin-tab-pane').forEach(p => p.style.display = 'none');
+          btn.classList.add('active');
+          const target = btn.getAttribute('data-tab');
+          const pane = document.getElementById(`tab-pane-${target}`);
+          if (pane) pane.style.display = 'block';
+        });
+      });
+
+      logoutBtn.addEventListener('click', async () => {
+        await OriaAuth.signOut();
+        window.location.href = '/portal/';
+      });
+    });
+  </script>
+</body>
+</html>
