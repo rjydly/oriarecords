@@ -21,21 +21,56 @@
 
   const intro = document.getElementById('intro');
   const skipIntroButton = document.getElementById('intro-skip');
+  const introWords = intro ? Array.from(intro.querySelectorAll('.intro__word')) : [];
+  const introLogo = intro ? intro.querySelector('.intro__logo') : null;
+
+  /* Words appear and disappear one at a time; the logo then closes the sentence. */
+  const WORD_HOLD = 560;
+  const WORD_GAP = 180;
+  const LOGO_HOLD = 1000;
+  const START_DELAY = 340;
+
   let introFinished = false;
+  let introTimers = [];
+
+  function introLater(callback, delay) {
+    introTimers.push(window.setTimeout(callback, delay));
+  }
+
+  function clearIntroTimers() {
+    introTimers.forEach((timer) => window.clearTimeout(timer));
+    introTimers = [];
+  }
 
   function finishIntro() {
     if (introFinished) return;
     introFinished = true;
+    clearIntroTimers();
     html.classList.remove('is-intro');
     document.body.classList.add('is-ready');
     window.removeEventListener('keydown', onIntroKeydown);
-    if (intro) intro.remove();
+    if (!intro) return;
+    intro.classList.add('is-out');
+    window.setTimeout(() => intro.remove(), 700);
   }
 
   function skipIntro() {
     if (introFinished || !intro) return;
-    intro.classList.add('is-skipped');
-    window.setTimeout(finishIntro, 360);
+    finishIntro();
+  }
+
+  function playIntro() {
+    let at = START_DELAY;
+
+    introWords.forEach((word) => {
+      introLater(() => word.classList.add('is-on'), at);
+      introLater(() => word.classList.remove('is-on'), at + WORD_HOLD);
+      at += WORD_HOLD + WORD_GAP;
+    });
+
+    introLater(() => introLogo?.classList.add('is-on'), at);
+    introLater(() => introLogo?.classList.remove('is-on'), at + LOGO_HOLD);
+    introLater(finishIntro, at + LOGO_HOLD + 320);
   }
 
   function onIntroKeydown(event) {
@@ -46,18 +81,12 @@
     if (intro) intro.remove();
     finishIntro();
   } else {
-    const introTimer = window.setTimeout(finishIntro, 3700);
+    playIntro();
 
-    skipIntroButton?.addEventListener('click', () => {
-      window.clearTimeout(introTimer);
-      skipIntro();
-    });
+    skipIntroButton?.addEventListener('click', skipIntro);
 
     intro.addEventListener('click', (event) => {
-      if (event.target === intro) {
-        window.clearTimeout(introTimer);
-        skipIntro();
-      }
+      if (event.target === intro) skipIntro();
     });
 
     window.addEventListener('keydown', onIntroKeydown);
