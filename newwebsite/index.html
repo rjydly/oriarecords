@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en" class="is-intro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Oria Records — Made to Be Eternal</title>
+  <meta name="description" content="Oria Records is an independent electronic label. Music made to outlast the moment." />
+  <meta name="theme-color" content="#0a0a0b" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/blacklogo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <noscript>
+    <style>
+      html.is-intro { overflow: auto; }
+      .intro { display: none; }
+      .reveal, .outnow__word { opacity: 1; transform: none; }
+      .nav { transform: none; opacity: 1; visibility: visible; }
+    </style>
+  </noscript>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- INTRO -->
+  <div class="intro" id="intro">
+    <div class="intro__stage">
+      <img class="intro__logo" src="assets/blacklogo.png" alt="" width="1080" height="1080" fetchpriority="high" decoding="async" />
+      <p class="intro__line">Made to Be Eternal</p>
+    </div>
+    <button class="intro__skip" type="button" id="intro-skip">Skip intro</button>
+  </div>
+
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="#top" aria-label="Oria Records — back to top">
+      <span class="nav__brand-mark" aria-hidden="true">ORIA</span>
+      <span class="nav__brand-sub">Records</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#releases">Releases</a>
+      <a href="#about">About</a>
+      <a href="#demos">Demos</a>
+      <a href="https://www.instagram.com/oriarecords" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+
+    <a class="nav__cta" href="#demos">Send a demo</a>
+
+    <button class="nav__toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu">
+      <span class="nav__toggle-bar" aria-hidden="true"></span>
+      <span class="nav__toggle-bar" aria-hidden="true"></span>
+    </button>
+
+    <div class="nav__panel" id="nav-panel" hidden>
+      <a href="#releases">Releases</a>
+      <a href="#about">About</a>
+      <a href="#demos">Demos</a>
+      <a href="https://www.instagram.com/oriarecords" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__meta">
+        <p>Independent Record Label</p>
+        <p>Est. 2026 <span aria-hidden="true">·</span> Spain</p>
+      </div>
+
+      <h1 class="hero__wordmark" id="hero-title" aria-label="Oria Records">
+        <span class="hero__wordmark-main" aria-hidden="true">ORIA</span>
+        <span class="hero__wordmark-sub">Records</span>
+      </h1>
+
+      <div class="hero__foot">
+        <p class="hero__tagline">Made to Be Eternal</p>
+        <a class="hero__cue" href="#releases">
+          <span>Latest releases</span>
+          <span class="hero__cue-line" aria-hidden="true"></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- RELEASES -->
+    <section class="releases" id="releases" aria-labelledby="releases-title">
+      <div class="section-head">
+        <p class="eyebrow">01 <span aria-hidden="true">—</span> Latest Releases</p>
+        <h2 class="sr-only" id="releases-title">Latest Releases</h2>
+        <div class="outnow" aria-hidden="true">
+          <span class="outnow__word outnow__out">Out</span>
+          <span class="outnow__word outnow__now">Now</span>
+        </div>
+      </div>
+
+      <ol class="releases__list" role="list">
+
+        <li class="release reveal">
+          <a class="release__cover" href="https://music.apple.com/es/album/skylines-single/1873743400" target="_blank" rel="noopener" aria-label="Listen to Skylines on Apple Music">
+            <img src="assets/releases/oria-006-skylines.jpg" alt="Skylines — cover art" width="400" height="400" loading="lazy" decoding="async" />
+            <span class="release__badge" aria-hidden="true"><span>Out</span><span>Now</span></span>
+          </a>
+          <div class="release__info">
+            <p class="release__cat">ORIA-006 <span aria-hidden="true">/</span> 2026</p>
+            <h3 class="release__title"><a href="https://music.apple.com/es/album/skylines-single/1873743400" target="_blank" rel="noopener">Skylines</a></h3>
+            <p class="release__artist">PertiMol, MASHBOYACH, crispysoap</p>
+            <p class="release__meta">Future Bounce <span aria-hidden="true">·</span> Single <span aria-hidden="true">·</span> 3 min</p>
+          </div>
+          <div class="release__links">
+            <a href="https://music.apple.com/es/album/skylines-single/1873743400" target="_blank" rel="noopener">Apple Music<span class="sr-only"> — Skylines</span></a>
+            <a href="https://music.youtube.com/watch?v=aN5eJ18W-vg" target="_blank" rel="noopener">YouTube<span class="sr-only"> — Skylines</span></a>
+            <a href="https://share.amuse.io/track/pertimol-skylines" target="_blank" rel="noopener">Amuse<span class="sr-only"> — Skylines</span></a>
+          </div>
+        </li>
+
+        <li class="release reveal">
+          <a class="release__cover" href="https://music.apple.com/us/album/hold-me-closer/1865108719" target="_blank" rel="noopener" aria-label="Listen to Hold Me Closer on Apple Music">
+            <img src="assets/releases/oria-001-hold-me-closer.jpg" alt="Hold Me Closer — cover art" width="400" height="400" loading="lazy" decoding="async" />
+          </a>
+          <div class="release__info">
+            <p class="release__cat">ORIA-001 <span aria-hidden="true">/</span> 2026</p>
+            <h3 class="release__title"><a href="https://music.apple.com/us/album/hold-me-closer/1865108719" target="_blank" rel="noopener">Hold Me Closer</a></h3>
+            <p class="release__artist">PertiMol</p>
+            <p class="release__meta">Electronic <span aria-hidden="true">·</span> Album <span aria-hidden="true">·</span> 12 tracks</p>
+          </div>
+          <div class="release__links">
+            <a href="https://music.apple.com/us/album/hold-me-closer/1865108719" target="_blank" rel="noopener">Apple Music<span class="sr-only"> — Hold Me Closer</span></a>
+            <a href="https://music.youtube.com/browse/MPREb_a1tlSfQahuJ" target="_blank" rel="noopener">YouTube<span class="sr-only"> — Hold Me Closer</span></a>
+            <a href="https://share.amuse.io/album/pertimol-hold-me-closer" target="_blank" rel="noopener">Amuse<span class="sr-only"> — Hold Me Closer</span></a>
+          </div>
+        </li>
+
+        <li class="release reveal">
+          <a class="release__cover" href="https://music.apple.com/us/album/set-it-free/1864727507?i=1864727509" target="_blank" rel="noopener" aria-label="Listen to Set It Free on Apple Music">
+            <img src="assets/releases/oria-002-set-it-free.jpg" alt="Set It Free — cover art" width="400" height="400" loading="lazy" decoding="async" />
+          </a>
+          <div class="release__info">
+            <p class="release__cat">ORIA-002 <span aria-hidden="true">/</span> 2026</p>
+            <h3 class="release__title"><a href="https://music.apple.com/us/album/set-it-free/1864727507?i=1864727509" target="_blank" rel="noopener">Set It Free</a></h3>
+            <p class="release__artist">PertiMol</p>
+            <p class="release__meta">Electronic <span aria-hidden="true">·</span> Single <span aria-hidden="true">·</span> 4 min</p>
+          </div>
+          <div class="release__links">
+            <a href="https://music.apple.com/us/album/set-it-free/1864727507?i=1864727509" target="_blank" rel="noopener">Apple Music<span class="sr-only"> — Set It Free</span></a>
+            <a href="https://music.youtube.com/watch?v=rGWhrSCP-Zw" target="_blank" rel="noopener">YouTube<span class="sr-only"> — Set It Free</span></a>
+            <a href="https://share.amuse.io/track/pertimol-set-it-free" target="_blank" rel="noopener">Amuse<span class="sr-only"> — Set It Free</span></a>
+          </div>
+        </li>
+
+        <li class="release reveal">
+          <a class="release__cover" href="https://music.apple.com/us/album/move-on-single/1894613777" target="_blank" rel="noopener" aria-label="Listen to Move on on Apple Music">
+            <img src="assets/releases/oria-003-move-on.jpg" alt="Move on — cover art" width="400" height="400" loading="lazy" decoding="async" />
+          </a>
+          <div class="release__info">
+            <p class="release__cat">ORIA-003 <span aria-hidden="true">/</span> 2026</p>
+            <h3 class="release__title"><a href="https://music.apple.com/us/album/move-on-single/1894613777" target="_blank" rel="noopener">Move on</a></h3>
+            <p class="release__artist">PertiMol</p>
+            <p class="release__meta">Electronic <span aria-hidden="true">·</span> Single <span aria-hidden="true">·</span> 4 min</p>
+          </div>
+          <div class="release__links">
+            <a href="https://music.apple.com/us/album/move-on-single/1894613777" target="_blank" rel="noopener">Apple Music<span class="sr-only"> — Move on</span></a>
+            <a href="https://music.youtube.com/watch?v=Y5QFPQZO_n8" target="_blank" rel="noopener">YouTube<span class="sr-only"> — Move on</span></a>
+            <a href="https://share.amuse.io/track/pertimol-move-on" target="_blank" rel="noopener">Amuse<span class="sr-only"> — Move on</span></a>
+          </div>
+        </li>
+
+        <li class="release reveal">
+          <a class="release__cover" href="https://music.apple.com/au/song/follow-me/1880337583" target="_blank" rel="noopener" aria-label="Listen to Follow me on Apple Music">
+            <img src="assets/releases/oria-004-follow-me.jpg" alt="Follow me — cover art" width="400" height="400" loading="lazy" decoding="async" />
+          </a>
+          <div class="release__info">
+            <p class="release__cat">ORIA-004 <span aria-hidden="true">/</span> 2026</p>
+            <h3 class="release__title"><a href="https://music.apple.com/au/song/follow-me/1880337583" target="_blank" rel="noopener">Follow me</a></h3>
+            <p class="release__artist">PertiMol</p>
+            <p class="release__meta">Electronic <span aria-hidden="true">·</span> Single <span aria-hidden="true">·</span> 3 min</p>
+          </div>
+          <div class="release__links">
+            <a href="https://music.apple.com/au/song/follow-me/1880337583" target="_blank" rel="noopener">Apple Music<span class="sr-only"> — Follow me</span></a>
+            <a href="https://music.youtube.com/playlist?list=OLAK5uy_mOaS8xYsRauxqKW6-9h7dj8u32AVlFzWQ" target="_blank" rel="noopener">YouTube<span class="sr-only"> — Follow me</span></a>
+            <a href="https://share.amuse.io/track/pertimol-follow-me" target="_blank" rel="noopener">Amuse<span class="sr-only"> — Follow me</span></a>
+          </div>
+        </li>
+
+      </ol>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about" aria-labelledby="about-title">
+      <p class="eyebrow">02 <span aria-hidden="true">—</span> The Label</p>
+      <h2 class="about__title" id="about-title">Music made to outlast the moment.</h2>
+      <div class="about__grid">
+        <p class="about__copy">
+          Oria Records is an independent label for electronic music with a taste for the nocturnal:
+          future bounce, melodic bass and whatever sits between. We release few records, and we
+          release them properly — the artwork, the master, the silence around them.
+        </p>
+        <dl class="about__stats">
+          <div>
+            <dt>Founded</dt>
+            <dd>2026</dd>
+          </div>
+          <div>
+            <dt>Based in</dt>
+            <dd>Spain</dd>
+          </div>
+          <div>
+            <dt>Roster</dt>
+            <dd>PertiMol <span aria-hidden="true">&amp;</span> collaborators</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- DEMOS -->
+    <section class="demos" id="demos" aria-labelledby="demos-title">
+      <div class="demos__glass reveal">
+        <p class="eyebrow">03 <span aria-hidden="true">—</span> Demos</p>
+        <h2 class="demos__title" id="demos-title">Send us what moves you.</h2>
+        <p class="demos__copy">
+          We listen to everything that arrives. No forms, no gatekeepers — a private link and a
+          sentence about the record is enough. If it fits, you will hear from us.
+        </p>
+        <a class="button" href="mailto:mgmt@oriarecords.com?subject=Demo%20submission">
+          Send a demo
+          <span class="button__arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer__top">
+      <a class="footer__brand" href="#top">
+        <img src="assets/blacklogo.png" alt="Oria Records" width="1080" height="1080" loading="lazy" decoding="async" />
+      </a>
+      <nav class="footer__nav" aria-label="Footer">
+        <a href="#releases">Releases</a>
+        <a href="#about">About</a>
+        <a href="#demos">Demos</a>
+        <a href="https://www.instagram.com/oriarecords" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://oriarecords.com/portal/" target="_blank" rel="noopener">Artist Portal</a>
+      </nav>
+    </div>
+    <div class="footer__bottom">
+      <p>© <span id="year">2026</span> Oria Records</p>
+      <p class="footer__motto">Made to Be Eternal</p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
