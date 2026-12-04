@@ -18,7 +18,7 @@
     <style>
       html.is-intro { overflow: auto; }
       .intro { display: none; }
-      .reveal, .outnow__word { opacity: 1; transform: none; }
+      .reveal, .outnow__word, .intro__word, .intro__logo { opacity: 1; transform: none; }
       .nav { transform: none; opacity: 1; visibility: visible; }
     </style>
   </noscript>
@@ -30,8 +30,13 @@
   <!-- INTRO -->
   <div class="intro" id="intro">
     <div class="intro__stage">
+      <p class="intro__words" aria-label="Made to Be Eternal">
+        <span class="intro__word" aria-hidden="true">Made</span>
+        <span class="intro__word" aria-hidden="true">to</span>
+        <span class="intro__word" aria-hidden="true">Be</span>
+        <span class="intro__word" aria-hidden="true">Eternal</span>
+      </p>
       <img class="intro__logo" src="assets/blacklogo.png" alt="" width="1080" height="1080" fetchpriority="high" decoding="async" />
-      <p class="intro__line">Made to Be Eternal</p>
     </div>
     <button class="intro__skip" type="button" id="intro-skip">Skip intro</button>
   </div>
@@ -69,29 +74,71 @@
 
     <!-- HERO -->
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero__meta">
-        <p>Independent Record Label</p>
-        <p>Est. 2026 <span aria-hidden="true">·</span> Spain</p>
-      </div>
-
       <h1 class="hero__wordmark" id="hero-title" aria-label="Oria Records">
         <span class="hero__wordmark-main" aria-hidden="true">ORIA</span>
         <span class="hero__wordmark-sub">Records</span>
       </h1>
+    </section>
 
-      <div class="hero__foot">
-        <p class="hero__tagline">Made to Be Eternal</p>
-        <a class="hero__cue" href="#releases">
-          <span>Latest releases</span>
-          <span class="hero__cue-line" aria-hidden="true"></span>
-        </a>
+    <!-- ABOUT -->
+    <section class="about" id="about" aria-labelledby="about-title">
+      <p class="eyebrow">01 <span aria-hidden="true">—</span> The Label</p>
+      <h2 class="sr-only" id="about-title">The Label</h2>
+
+      <div class="about__grid">
+        <div>
+          <p class="about__copy">
+            Oria Records is an independent electronic music label founded in April 2026 and
+            curated by PertiMol.
+          </p>
+          <p class="about__copy">
+            Focusing on EDM, bass music, and melodic techno, the label is dedicated to releasing
+            music that captures real emotions and turns specific moments into lasting records.
+          </p>
+
+          <dl class="about__stats">
+            <div>
+              <dt>Founded</dt>
+              <dd>April 2026</dd>
+            </div>
+            <div>
+              <dt>Based in</dt>
+              <dd>Spain</dd>
+            </div>
+            <div>
+              <dt>Roster</dt>
+              <dd>PertiMol <span aria-hidden="true">&amp;</span> collaborators</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="about__artist">
+          <p class="eyebrow">Artist</p>
+          <h3 class="about__artist-name">PertiMol</h3>
+          <div class="about__bio">
+            <p>PertiMol is a Spanish electronic music producer and composer.</p>
+            <p>
+              His musical journey began with original piano compositions, which he started sharing
+              online in 2021. From these early works, he gradually developed his own approach to
+              electronic production.
+            </p>
+            <p>
+              PertiMol is characterized by bass music, house, and piano house, drawing from his
+              background as a pianist while exploring different forms of electronic production.
+            </p>
+            <p>
+              Today, he continues to evolve as a producer, keeping composition at the core of his
+              music.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- RELEASES -->
     <section class="releases" id="releases" aria-labelledby="releases-title">
       <div class="section-head">
-        <p class="eyebrow">01 <span aria-hidden="true">—</span> Latest Releases</p>
+        <p class="eyebrow">02 <span aria-hidden="true">—</span> Latest Releases</p>
         <h2 class="sr-only" id="releases-title">Latest Releases</h2>
         <div class="outnow" aria-hidden="true">
           <span class="outnow__word outnow__out">Out</span>
@@ -188,33 +235,6 @@
         </li>
 
       </ol>
-    </section>
-
-    <!-- ABOUT -->
-    <section class="about" id="about" aria-labelledby="about-title">
-      <p class="eyebrow">02 <span aria-hidden="true">—</span> The Label</p>
-      <h2 class="about__title" id="about-title">Music made to outlast the moment.</h2>
-      <div class="about__grid">
-        <p class="about__copy">
-          Oria Records is an independent label for electronic music with a taste for the nocturnal:
-          future bounce, melodic bass and whatever sits between. We release few records, and we
-          release them properly — the artwork, the master, the silence around them.
-        </p>
-        <dl class="about__stats">
-          <div>
-            <dt>Founded</dt>
-            <dd>2026</dd>
-          </div>
-          <div>
-            <dt>Based in</dt>
-            <dd>Spain</dd>
-          </div>
-          <div>
-            <dt>Roster</dt>
-            <dd>PertiMol <span aria-hidden="true">&amp;</span> collaborators</dd>
-          </div>
-        </dl>
-      </div>
     </section>
 
     <!-- DEMOS -->
