@@ -68,6 +68,8 @@
      ------------------------------------------------------------ */
 
   const nav = document.getElementById('nav');
+  const menuToggle = document.getElementById('nav-toggle');
+  const menuPanel = document.getElementById('nav-panel');
   const SHOW_AFTER = 90;
   let scrollTicking = false;
 
@@ -95,9 +97,6 @@
   /* ------------------------------------------------------------
      3. Mobile menu
      ------------------------------------------------------------ */
-
-  const menuToggle = document.getElementById('nav-toggle');
-  const menuPanel = document.getElementById('nav-panel');
 
   function setMenu(open) {
     if (!menuToggle || !menuPanel) return;
