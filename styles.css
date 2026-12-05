@@ -198,7 +198,7 @@ ol {
   );
   filter: blur(86px) saturate(125%);
   opacity: 0.95;
-  animation: prism-drift 52s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+  animation: prism-drift 14s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
   will-change: transform;
 }
 
@@ -215,7 +215,7 @@ ol {
   );
   filter: blur(10px);
   opacity: 0.7;
-  animation: core-drift 38s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+  animation: core-drift 9s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
   will-change: transform;
 }
 
@@ -308,9 +308,7 @@ ol {
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--ink);
-  transition:
-    opacity 0.55s ease,
-    transform 0.8s var(--ease);
+  transition: opacity 0.55s ease;
 }
 
 .intro__word {
@@ -334,7 +332,6 @@ ol {
 
 .intro__words.is-out {
   opacity: 0;
-  transform: translateY(-0.35em);
 }
 
 .intro__logo {
@@ -1277,6 +1274,16 @@ main > section {
 }
 
 @media (max-width: 700px) {
+  .hero {
+    container-type: inline-size;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .hero__wordmark-main {
+    font-size: 67.5cqw;
+  }
+
   .ambient__prism {
     width: 78vmax;
     height: 78vmax;
