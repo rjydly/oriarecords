@@ -1,6 +1,6 @@
 /**
  * Oria Records — new site behaviour
- * 1. Intro sequence (skippable, reduced-motion aware)
+ * 1. Intro sequence (reduced-motion aware)
  * 2. Glass nav that appears after a short scroll
  * 3. Mobile menu
  * 4. Scroll reveals for OUT / NOW and content
@@ -20,15 +20,17 @@
      ------------------------------------------------------------ */
 
   const intro = document.getElementById('intro');
-  const skipIntroButton = document.getElementById('intro-skip');
   const introWords = intro ? Array.from(intro.querySelectorAll('.intro__word')) : [];
+  const introWordsEl = intro ? intro.querySelector('.intro__words') : null;
   const introLogo = intro ? intro.querySelector('.intro__logo') : null;
 
-  /* Words appear and disappear one at a time; the logo then closes the sentence. */
-  const WORD_HOLD = 560;
-  const WORD_GAP = 180;
-  const LOGO_HOLD = 1000;
+  /* "Made to be" arrives in one line, "Eternal" below, one word at a time.
+     The words then clear and the logo closes the sequence. */
   const START_DELAY = 340;
+  const WORD_GAP = 320;
+  const WORDS_OUT_DELAY = 700;
+  const LOGO_GAP = 480;
+  const LOGO_HOLD = 1300;
 
   let introFinished = false;
   let introTimers = [];
@@ -64,13 +66,14 @@
 
     introWords.forEach((word) => {
       introLater(() => word.classList.add('is-on'), at);
-      introLater(() => word.classList.remove('is-on'), at + WORD_HOLD);
-      at += WORD_HOLD + WORD_GAP;
+      at += WORD_GAP;
     });
 
-    introLater(() => introLogo?.classList.add('is-on'), at);
-    introLater(() => introLogo?.classList.remove('is-on'), at + LOGO_HOLD);
-    introLater(finishIntro, at + LOGO_HOLD + 320);
+    const wordsOutAt = at + WORDS_OUT_DELAY;
+    introLater(() => introWordsEl?.classList.add('is-out'), wordsOutAt);
+    introLater(() => introLogo?.classList.add('is-on'), wordsOutAt + LOGO_GAP);
+    introLater(() => introLogo?.classList.remove('is-on'), wordsOutAt + LOGO_GAP + LOGO_HOLD);
+    introLater(finishIntro, wordsOutAt + LOGO_GAP + LOGO_HOLD + 320);
   }
 
   function onIntroKeydown(event) {
@@ -82,13 +85,6 @@
     finishIntro();
   } else {
     playIntro();
-
-    skipIntroButton?.addEventListener('click', skipIntro);
-
-    intro.addEventListener('click', (event) => {
-      if (event.target === intro) skipIntro();
-    });
-
     window.addEventListener('keydown', onIntroKeydown);
   }
 
