@@ -100,11 +100,12 @@
   const menuToggle = document.getElementById('nav-toggle');
   const menuPanel = document.getElementById('nav-panel');
   const SHOW_AFTER = 90;
+  const navAlwaysVisible = !intro;
   let scrollTicking = false;
 
   function updateNav() {
     if (!nav) return;
-    const shouldShow = window.scrollY > SHOW_AFTER;
+    const shouldShow = navAlwaysVisible || window.scrollY > SHOW_AFTER;
     nav.classList.toggle('is-visible', shouldShow);
     nav.inert = !shouldShow;
     if (!shouldShow) closeMenu();
