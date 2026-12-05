@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Send a Demo — Oria Records</title>
+  <meta name="description" content="Send your demo to Oria Records. Private SoundCloud or Dropbox links only." />
+  <meta name="theme-color" content="#050506" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/blacklogo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css?v=20261207" />
+  <noscript>
+    <style>
+      .reveal { opacity: 1; transform: none; }
+      .nav { transform: none; opacity: 1; visibility: visible; }
+    </style>
+  </noscript>
+</head>
+<body>
+
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient__prism"></div>
+    <div class="ambient__core"></div>
+    <div class="ambient__veil"></div>
+    <div class="ambient__grain"></div>
+  </div>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="index.html" aria-label="Oria Records — home">
+      <span class="nav__brand-mark" aria-hidden="true">ORIA</span>
+      <span class="nav__brand-sub">Records</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <a href="index.html#releases">Releases</a>
+      <a href="index.html#about">About</a>
+      <a href="pertimol.html">Artist</a>
+      <a href="demo.html" aria-current="page">Demos</a>
+      <a href="https://www.instagram.com/oriarecords" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+
+    <a class="nav__cta" href="demo.html">Send a demo</a>
+
+    <button class="nav__toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu">
+      <span class="nav__toggle-bar" aria-hidden="true"></span>
+      <span class="nav__toggle-bar" aria-hidden="true"></span>
+    </button>
+
+    <div class="nav__panel" id="nav-panel" hidden>
+      <a href="index.html#releases">Releases</a>
+      <a href="index.html#about">About</a>
+      <a href="pertimol.html">Artist</a>
+      <a href="demo.html" aria-current="page">Demos</a>
+      <a href="https://www.instagram.com/oriarecords" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="demo-page" id="top" aria-labelledby="demo-title">
+      <p class="eyebrow">03 <span aria-hidden="true">—</span> Demos</p>
+      <h1 class="demo-page__title" id="demo-title">Send us your demo.</h1>
+      <p class="demo-page__desc">
+        We only accept <strong>private SoundCloud or Dropbox links</strong>. Do not send audio files
+        directly. Fill in all required fields carefully. We listen to everything — if we're
+        interested, <strong>we'll reach out</strong>. No unsolicited follow-ups, please.
+      </p>
+
+      <form class="demo-form" action="https://formspree.io/f/mkoqezbe" method="POST" enctype="multipart/form-data">
+
+        <div class="demo-form__row">
+          <div class="demo-field">
+            <label for="real_name">Full Name <span class="demo-field__req">*</span></label>
+            <input id="real_name" name="real_name" type="text" placeholder="Your legal name" required />
+          </div>
+          <div class="demo-field">
+            <label for="artist_name">Artist / Alias Name <span class="demo-field__req">*</span></label>
+            <input id="artist_name" name="artist_name" type="text" placeholder="Your project name" required />
+          </div>
+        </div>
+
+        <div class="demo-form__row">
+          <div class="demo-field">
+            <label for="email">Contact Email <span class="demo-field__req">*</span></label>
+            <input id="email" name="email" type="email" placeholder="you@domain.com" required />
+          </div>
+          <div class="demo-field">
+            <label for="phone">Phone (optional)</label>
+            <input id="phone" name="phone" type="tel" placeholder="+34 600 000 000" />
+          </div>
+        </div>
+
+        <div class="demo-field">
+          <label for="genre">Main Music Genre <span class="demo-field__req">*</span></label>
+          <select id="genre" name="genre" required>
+            <option value="" disabled selected>Select a genre</option>
+            <option>Trap</option>
+            <option>Future Bass</option>
+            <option>Drum &amp; Bass</option>
+            <option>Club / House</option>
+            <option>Dubstep</option>
+            <option>Hardstyle</option>
+            <option>Electro House</option>
+            <option>Trance</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="demo-field">
+          <label for="social">Artist Social Media Profile <span class="demo-field__req">*</span></label>
+          <input id="social" name="social" type="url" placeholder="https://instagram.com/yourartist" required />
+        </div>
+
+        <div class="demo-field">
+          <label for="bio">Press Kit / Biography (optional)</label>
+          <textarea id="bio" name="bio" placeholder="A brief description of your project, influences, and what you're sending..."></textarea>
+        </div>
+
+        <div class="demo-field">
+          <label for="demo_link">SoundCloud or Dropbox Link <span class="demo-field__req">*</span></label>
+          <input id="demo_link" name="demo_link" type="url" placeholder="https://soundcloud.com/… or https://dropbox.com/…" required />
+        </div>
+
+        <div class="demo-consent">
+          <span class="demo-consent__label">Agreements <span class="demo-field__req">*</span></span>
+
+          <label class="demo-check">
+            <input type="checkbox" name="consent_tc" required />
+            <span>I confirm I have read and accept the
+              <a href="https://oriarecords.com/terms" target="_blank" rel="noopener">Terms &amp; Conditions</a>
+            </span>
+          </label>
+
+          <label class="demo-check">
+            <input type="checkbox" name="consent_privacy" required />
+            <span>I confirm I have read and accept the
+              <a href="https://oriarecords.com/privacy" target="_blank" rel="noopener">Privacy Policy</a>
+            </span>
+          </label>
+        </div>
+
+        <button class="demo-submit" type="submit">Submit demo →</button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer__top">
+      <a class="footer__brand" href="index.html">
+        <img src="assets/blacklogo.png" alt="Oria Records" width="1080" height="1080" loading="lazy" decoding="async" />
+      </a>
+      <nav class="footer__nav" aria-label="Footer">
+        <a href="index.html#releases">Releases</a>
+        <a href="index.html#about">About</a>
+        <a href="pertimol.html">Artist</a>
+        <a href="demo.html">Demos</a>
+        <a href="https://www.instagram.com/oriarecords" target="_blank" rel="noopener">Instagram</a>
+      </nav>
+    </div>
+    <div class="footer__bottom">
+      <p>© <span id="year">2026</span> Oria Records</p>
+      <p class="footer__motto">Made to Be Eternal</p>
+    </div>
+  </footer>
+
+  <script src="script.js?v=20261207" defer></script>
+</body>
+</html>
