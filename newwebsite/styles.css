@@ -1103,6 +1103,43 @@ main > section {
   border-color: var(--line-strong);
 }
 
+/* ---------- 08c. Thanks page ---------- */
+
+.thanks__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
+  margin-top: clamp(2rem, 5vw, 3rem);
+}
+
+.thanks__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--line-strong);
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink);
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.thanks__link:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.thanks__link--quiet {
+  border-color: var(--line);
+  color: var(--ink-faint);
+}
+
+.thanks__link--quiet:hover {
+  color: var(--ink-dim);
+}
+
 /* ---------- 09. Footer ---------- */
 
 .footer {
