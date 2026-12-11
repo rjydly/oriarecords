@@ -1345,6 +1345,10 @@ main > section {
     display: block;
   }
 
+  .nav__brand {
+    padding-block: 0.65rem;
+  }
+
   .nav.is-menu-open {
     transform: none;
     background-color: #08080a;
@@ -1492,10 +1496,6 @@ main > section {
     letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--ink-faint);
-  }
-
-  .nav__panel-meta span {
-    color: var(--ink-dim);
   }
 }
 
