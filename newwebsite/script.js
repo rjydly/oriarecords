@@ -135,6 +135,7 @@
     pageRegions.forEach((region) => {
       region.inert = open;
     });
+    if (open) menuPanel.scrollTop = 0;
   }
 
   function closeMenu() {
@@ -149,6 +150,8 @@
   menuPanel?.addEventListener('click', (event) => {
     if (event.target instanceof Element && event.target.closest('a')) closeMenu();
   });
+
+  nav?.querySelector('.nav__brand')?.addEventListener('click', closeMenu);
 
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && menuPanel && !menuPanel.hidden) {
