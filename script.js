@@ -95,6 +95,7 @@
   const nav = document.getElementById('nav');
   const menuToggle = document.getElementById('nav-toggle');
   const menuPanel = document.getElementById('nav-panel');
+  const pageRegions = document.querySelectorAll('main, .footer, .skip-link');
   const SHOW_AFTER = 90;
   const navAlwaysVisible = !intro;
   let scrollTicking = false;
@@ -129,6 +130,12 @@
     menuPanel.hidden = !open;
     menuToggle.setAttribute('aria-expanded', String(open));
     menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    nav?.classList.toggle('is-menu-open', open);
+    html.classList.toggle('menu-open', open);
+    pageRegions.forEach((region) => {
+      region.inert = open;
+    });
+    if (open) menuPanel.scrollTop = 0;
   }
 
   function closeMenu() {
@@ -144,6 +151,8 @@
     if (event.target instanceof Element && event.target.closest('a')) closeMenu();
   });
 
+  nav?.querySelector('.nav__brand')?.addEventListener('click', closeMenu);
+
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && menuPanel && !menuPanel.hidden) {
       setMenu(false);
@@ -158,6 +167,13 @@
 
   window.addEventListener('resize', () => {
     if (window.innerWidth > 860) closeMenu();
+  });
+
+  /* Keep the expanded menu open when the address bar changes the viewport
+     height on mobile, but close it when the layout leaves the mobile range. */
+  const menuQuery = window.matchMedia('(max-width: 860px)');
+  menuQuery.addEventListener?.('change', (event) => {
+    if (!event.matches) closeMenu();
   });
 
   /* ------------------------------------------------------------
