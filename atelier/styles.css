@@ -474,6 +474,54 @@ html.menu-open body {
 }
 
 /* --------------------------------------------------------------------------
+   Film — fixed video behind the whole page
+   -------------------------------------------------------------------------- */
+
+.film {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #0a0a0a url("assets/film/poster.jpg") center / cover no-repeat;
+}
+
+.film__video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 46%;
+  filter: grayscale(1) contrast(1.08) brightness(0.58);
+  transform: scaleX(-1) scale(1.03);
+}
+
+.film__veil {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      92% 78% at 50% 42%,
+      rgba(6, 6, 6, 0.06) 0%,
+      rgba(6, 6, 6, 0.56) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(6, 6, 6, 0.8) 0%,
+      rgba(6, 6, 6, 0.34) 26%,
+      rgba(6, 6, 6, 0.46) 72%,
+      rgba(6, 6, 6, 0.7) 100%
+    );
+}
+
+main {
+  position: relative;
+  z-index: 1;
+}
+
+/* --------------------------------------------------------------------------
    Hero
    -------------------------------------------------------------------------- */
 
@@ -485,44 +533,7 @@ html.menu-open body {
   min-height: 100svh;
   padding: calc(var(--head) + 14px) var(--pad) 18px;
   overflow: hidden;
-  background: var(--ink);
   isolation: isolate;
-}
-
-.hero__media {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: #0a0a0a url("assets/film/poster.jpg") center / cover no-repeat;
-}
-
-.hero__video {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 46%;
-  filter: grayscale(1) contrast(1.06) brightness(0.94);
-  transform: scaleX(-1) scale(1.01);
-}
-
-.hero__veil {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(
-      180deg,
-      rgba(6, 6, 6, 0.86) 0%,
-      rgba(6, 6, 6, 0.42) 24%,
-      rgba(6, 6, 6, 0.08) 46%,
-      rgba(6, 6, 6, 0.6) 76%,
-      #060606 100%
-    ),
-    radial-gradient(
-      92% 76% at 50% 44%,
-      rgba(6, 6, 6, 0) 0%,
-      rgba(6, 6, 6, 0.42) 100%
-    );
 }
 
 .hero__meta {
@@ -638,7 +649,7 @@ html.menu-open body {
   padding: 14px 0;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  background: var(--ink);
+  background: rgba(6, 6, 6, 0.87);
 }
 
 .ticker__track {
@@ -679,6 +690,13 @@ html.menu-open body {
 .artist-releases {
   padding: clamp(54px, 8.4vw, 124px) var(--pad);
   border-bottom: 1px solid var(--line);
+}
+
+/* Glass scrim: keeps the film visible, keeps every letter readable. */
+.about,
+.catalogue,
+.demos {
+  background: rgba(6, 6, 6, 0.87);
 }
 
 .sec-head {
@@ -956,32 +974,10 @@ html.menu-open body {
 
 .demos {
   position: relative;
-  isolation: isolate;
   overflow: hidden;
   padding: clamp(56px, 8vw, 118px) var(--pad);
   border-bottom: 1px solid var(--line);
-}
-
-.demos::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  background: url("assets/film/still.jpg") center / cover no-repeat;
-  filter: grayscale(1) brightness(0.5) contrast(1.1);
-  opacity: 0.55;
-}
-
-.demos::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(
-    180deg,
-    rgba(6, 6, 6, 0.82) 0%,
-    rgba(6, 6, 6, 0.94) 100%
-  );
+  background: rgba(6, 6, 6, 0.87);
 }
 
 .sec-head--light {
@@ -1027,9 +1023,10 @@ html.menu-open body {
 
 .site-foot {
   position: relative;
+  z-index: 1;
   overflow: hidden;
   padding: clamp(40px, 6vw, 76px) var(--pad) 22px;
-  background: var(--ink);
+  background: rgba(6, 6, 6, 0.92);
 }
 
 .site-foot__top {
@@ -1823,7 +1820,11 @@ html.menu-open body {
     transform: none;
   }
 
-  .hero__video {
+  .film {
+    filter: brightness(0.62);
+  }
+
+  .film__video {
     display: none;
   }
 }

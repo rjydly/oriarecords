@@ -133,7 +133,7 @@
      4. Film still fallback for reduced motion
      ------------------------------------------------------------ */
 
-  const film = document.querySelector('.hero__video');
+  const film = document.querySelector('.film__video');
 
   function syncFilm() {
     if (!film) return;
