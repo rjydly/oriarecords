@@ -14,7 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="assets/film/poster.jpg" />
 
-  <link rel="stylesheet" href="styles.css?v=20261213b" />
+  <link rel="stylesheet" href="styles.css?v=20261214a" />
   <noscript>
     <style>
       .reveal { opacity: 1; transform: none; }
@@ -23,6 +23,14 @@
   </noscript>
 </head>
 <body>
+
+  <!-- FILM — fixed background for the whole page -->
+  <div class="film" aria-hidden="true">
+    <video class="film__video" autoplay muted loop playsinline preload="metadata" poster="assets/film/poster.jpg" tabindex="-1">
+      <source src="assets/film/vinyl.mp4" type="video/mp4" />
+    </video>
+    <div class="film__veil"></div>
+  </div>
 
   <a class="skip-link" href="#main">Skip to content</a>
 
@@ -75,13 +83,6 @@
 
     <!-- HERO -->
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero__media" aria-hidden="true">
-        <video class="hero__video" autoplay muted loop playsinline preload="metadata" poster="assets/film/poster.jpg" tabindex="-1">
-          <source src="assets/film/vinyl.mp4" type="video/mp4" />
-        </video>
-        <div class="hero__veil"></div>
-      </div>
-
       <p class="hero__meta">
         <span>Independent electronic label</span>
         <span>Est. 2026 <span aria-hidden="true">—</span> Spain</span>
@@ -321,6 +322,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=20261213b" defer></script>
+  <script src="script.js?v=20261214a" defer></script>
 </body>
 </html>
