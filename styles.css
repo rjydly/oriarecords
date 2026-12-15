@@ -1157,6 +1157,92 @@ main > section {
   color: var(--ink-dim);
 }
 
+/* ---------- 08d. Text pages (label, privacy, terms) ---------- */
+
+.prose {
+  margin-top: clamp(2.2rem, 5vw, 3.2rem);
+}
+
+.prose--narrow {
+  max-width: 72ch;
+}
+
+.prose--grid {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.prose h2 {
+  margin: clamp(2.2rem, 4.5vw, 3.2rem) 0 0.7rem;
+  font-family: var(--display);
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.prose h2:first-child {
+  margin-top: 0;
+}
+
+.prose p,
+.prose li {
+  font-size: clamp(0.95rem, 1.5vw, 1.05rem);
+  line-height: 1.8;
+  color: var(--ink-dim);
+  text-wrap: pretty;
+}
+
+.prose p + p {
+  margin-top: 0.9rem;
+}
+
+.prose strong {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.prose ul {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 0.9rem;
+  padding-left: 1.2rem;
+}
+
+.prose li::marker {
+  color: var(--accent);
+}
+
+.prose a {
+  color: var(--ink);
+  border-bottom: 1px solid var(--line-strong);
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.prose a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.prose p.prose__updated {
+  margin-top: clamp(2.2rem, 5vw, 3.2rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.74rem;
+  line-height: 1.7;
+  letter-spacing: 0.06em;
+  color: var(--ink-faint);
+}
+
+@media (min-width: 900px) {
+  .prose--grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* ---------- 09. Footer ---------- */
 
 .footer {
