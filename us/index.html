@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About — Oria Records</title>
+  <meta name="description" content="Oria Records is an independent electronic music label founded in April 2026 and curated by PertiMol." />
+  <meta name="theme-color" content="#050506" />
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <link rel="apple-touch-icon" href="../assets/blacklogo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../styles.css?v=20261215a" />
+  <noscript>
+    <style>
+      .reveal { opacity: 1; transform: none; }
+      .artist-hero__name { opacity: 1; transform: none; }
+      .nav { transform: none; opacity: 1; visibility: visible; }
+    </style>
+  </noscript>
+</head>
+<body>
+
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient__prism"></div>
+    <div class="ambient__core"></div>
+    <div class="ambient__veil"></div>
+    <div class="ambient__grain"></div>
+  </div>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="../" aria-label="Oria Records — home">
+      <span class="nav__brand-mark" aria-hidden="true">ORIA</span>
+      <span class="nav__brand-sub">Records</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <a href="../#releases">Releases</a>
+      <a href="./" aria-current="page">About</a>
+      <a href="../pertimol/">Artist</a>
+      <a href="../demo/">Demos</a>
+      <a href="https://www.instagram.com/oriarecords" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+
+    <a class="nav__cta" href="../demo/">Send a demo</a>
+
+    <button class="nav__toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu">
+      <span class="nav__toggle-bar" aria-hidden="true"></span>
+      <span class="nav__toggle-bar" aria-hidden="true"></span>
+    </button>
+
+    <div class="nav__panel" id="nav-panel" hidden>
+      <p class="nav__panel-eyebrow">Menu</p>
+      <nav class="nav__panel-links" aria-label="Menu">
+        <a href="../#releases">Releases</a>
+        <a href="./" aria-current="page">About</a>
+        <a href="../pertimol/">Artist</a>
+        <a href="../demo/">Demos</a>
+        <a href="https://www.instagram.com/oriarecords" target="_blank" rel="noopener">Instagram</a>
+      </nav>
+      <div class="nav__panel-foot">
+        <a class="nav__panel-cta" href="../demo/">Send a demo <span aria-hidden="true">→</span></a>
+        <p class="nav__panel-meta">Made to Be Eternal</p>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ABOUT HERO -->
+    <section class="artist-hero" id="top" aria-labelledby="us-title">
+      <p class="eyebrow">01 <span aria-hidden="true">—</span> The Label</p>
+      <h1 class="artist-hero__name" id="us-title">Oria Records</h1>
+      <p class="artist-hero__meta">
+        Independent electronic label <span aria-hidden="true">·</span> Est. April 2026
+        <span aria-hidden="true">·</span> Spain
+      </p>
+    </section>
+
+    <!-- BIOGRAPHY -->
+    <section class="artist-bio" id="about" aria-labelledby="about-title">
+      <div class="artist-bio__grid">
+        <div>
+          <p class="eyebrow">About</p>
+          <h2 class="artist-bio__title" id="about-title">Made to Be Eternal.</h2>
+        </div>
+        <div class="artist-bio__text">
+          <p>Oria Records is an independent electronic music label founded in April 2026 and curated by PertiMol.</p>
+          <p>
+            Focusing on EDM, bass music, and melodic techno, the label is dedicated to releasing
+            music that captures real emotions and turns specific moments into lasting records.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer__top">
+      <a class="footer__brand" href="../">
+        <img src="../assets/blacklogo.png" alt="Oria Records" width="1080" height="1080" loading="lazy" decoding="async" />
+      </a>
+      <nav class="footer__nav" aria-label="Footer">
+        <a href="../#releases">Releases</a>
+        <a href="./" aria-current="page">About</a>
+        <a href="../pertimol/">Artist</a>
+        <a href="../demo/">Demos</a>
+        <a href="https://www.instagram.com/oriarecords" target="_blank" rel="noopener">Instagram</a>
+      </nav>
+    </div>
+    <div class="footer__bottom">
+      <p>© <span id="year">2026</span> Oria Records</p>
+      <p class="footer__motto">Made to Be Eternal</p>
+    </div>
+  </footer>
+
+  <script src="../script.js?v=20261215a" defer></script>
+  <script src="../assets/cursor.js" defer></script>
+</body>
+</html>
