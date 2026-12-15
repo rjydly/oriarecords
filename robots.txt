@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /portal/admin/
+Disallow: /panels/admin/
+Allow: /
+
+Sitemap: https://oriarecords.com/sitemap.xml

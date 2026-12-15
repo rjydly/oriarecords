@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="canonical" href="https://oriarecords.com/label/" />
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oria Records | Independent Electronic Music Label | Sound of the Future</title>
+  <meta name="description" content="Discover Oria Records, the leading independent label for cutting-edge electronic music, techno, and ambient soundscapes. Pushing the boundaries of sonic innovation.">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/cursor.css" />
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --border: rgba(0, 0, 0, 0.08);
+      --text: #0e0e11;
+      --muted: rgba(15, 15, 20, 0.55);
+      --accent: #ff3c00;
+      --font-hero: 'Syncopate', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --nav-h: 64px;
+      --ease: cubic-bezier(.19, 1, .22, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    html::-webkit-scrollbar {
+      display: none;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-weight: 300;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: .25;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(1.5rem, 5vw, 4rem);
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border-bottom: 1px solid var(--border);
+      transition: background .4s;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .nav-logo img {
+      height: 34px;
+      width: auto;
+      object-fit: contain;
+      filter: none;
+      flex-shrink: 0;
+    }
+
+    .nav-logo-text {
+      font-family: var(--font-hero);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .3em;
+      color: var(--text);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-hero);
+      font-size: .58rem;
+      letter-spacing: .2em;
+      color: var(--muted);
+      text-decoration: none;
+      text-transform: uppercase;
+      position: relative;
+      padding-bottom: 2px;
+      transition: color .25s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent);
+      transition: width .35s var(--ease);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* HAMBURGER */
+    .nav-burger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      width: 36px;
+      height: 36px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      z-index: 110;
+    }
+
+    .nav-burger span {
+      display: block;
+      width: 22px;
+      height: 1px;
+      background: var(--text);
+      transition: transform .4s var(--ease), opacity .3s, width .3s var(--ease);
+      transform-origin: center;
+    }
+
+    .nav-burger.open span:nth-child(1) {
+      transform: translateY(6px) rotate(45deg);
+    }
+
+    .nav-burger.open span:nth-child(2) {
+      opacity: 0;
+      width: 0;
+    }
+
+    .nav-burger.open span:nth-child(3) {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+
+    /* MOBILE DRAWER */
+    .nav-drawer {
+      display: none;
+      position: fixed;
+      top: var(--nav-h);
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border-bottom: 1px solid var(--border);
+      padding: 2rem clamp(1.5rem, 5vw, 4rem) 2.5rem;
+      z-index: 99;
+      transform: translateY(-8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .35s var(--ease), transform .35s var(--ease);
+    }
+
+    .nav-drawer.open {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: all;
+    }
+
+    .nav-drawer ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+
+    .nav-drawer ul a {
+      font-family: var(--font-hero);
+      font-size: 1rem;
+      letter-spacing: .2em;
+      color: var(--muted);
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color .25s;
+    }
+
+    .nav-drawer ul a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 600px) {
+      .nav-links {
+        display: none;
+      }
+
+      .nav-burger {
+        display: flex;
+      }
+
+      .nav-drawer {
+        display: block;
+      }
+    }
+
+    /* PREMIUM BLOG LAYOUT */
+    .article-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .hero {
+      height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding-top: var(--nav-h);
+      padding-bottom: 6rem;
+      position: relative;
+    }
+
+    .hero-img {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .hero-img img {
+      width: 100%;
+      max-width: 1200px;
+      height: auto;
+      object-fit: contain;
+      opacity: 0.06;
+      filter: none;
+    }
+
+    .hero-img::after {
+      display: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+    .label-tag {
+      font-family: var(--font-hero);
+      font-size: 0.6rem;
+      letter-spacing: 0.4em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      display: block;
+      opacity: 0;
+      animation: fadeUp 1s forwards;
+    }
+
+    .label-logo-large {
+      display: none;
+    }
+
+    h1 {
+      font-family: var(--font-hero);
+      font-size: clamp(2.5rem, 8vw, 6rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 1s 0.3s forwards;
+    }
+
+    .lead-text {
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      color: var(--muted);
+      max-width: 700px;
+      opacity: 0;
+      animation: fadeUp 1s 0.4s forwards;
+    }
+
+    /* CONTENT SECTIONS */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      margin-top: 8rem;
+      padding-bottom: 10rem;
+    }
+
+    .section-title {
+      font-family: var(--font-hero);
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2.5rem;
+    }
+
+    .rich-content p {
+      font-size: 1.15rem;
+      margin-bottom: 2.5rem;
+      color: rgba(15, 15, 20, 0.78);
+      line-height: 1.8;
+    }
+
+    .rich-content strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 5rem 0;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.15em;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        height: auto;
+        min-height: 85vh;
+        padding-top: 6rem;
+        padding-bottom: 4rem;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .hero-img img {
+        object-fit: cover;
+        opacity: 0.35;
+      }
+
+      .label-logo-large {
+        margin: 0 auto 3rem;
+      }
+
+      .lead-text {
+        margin: 0 auto;
+      }
+
+      .content-grid {
+        grid-template-columns: 1fr;
+        gap: 4rem;
+        margin-top: 5rem;
+      }
+
+      h1 {
+        font-size: clamp(2.2rem, 10vw, 4rem);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <a href="/" class="nav-logo">
+      <img src="../assets/blacklogo.png" alt="Oria Records logo" />
+      <span class="nav-logo-text">Oria Records</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/#releases">Releases</a></li>
+      <li><a href="../demo">Demo</a></li>
+    </ul>
+    <button class="nav-burger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="nav-drawer" aria-hidden="true">
+    <ul>
+      <li><a href="/#releases">Releases</a></li>
+      <li><a href="../demo">Demo</a></li>
+    </ul>
+  </div>
+
+  <main class="article-container">
+    <section class="hero">
+      <div class="hero-img">
+        <img src="../assets/blacklogo.png" alt="">
+      </div>
+      <div class="hero-content">
+        <span class="label-tag">Independent Label</span>
+        <h1>Oria Records</h1>
+        <p class="lead-text">
+          More than just a record label. A platform for sonic innovation, 
+          dedicated to the discovery and nurturing of visionary electronic artists.
+        </p>
+      </div>
+    </section>
+
+    <div class="content-grid">
+      <section class="rich-content">
+        <h2 class="section-title">Our Philosophy</h2>
+        <p>
+          At <strong>Oria Records</strong>, we believe in curation over quantity. In a world saturated with ephemeral noise, 
+          we dedicate our resources to sounds that resonate deeper and last longer. Every release is a carefully crafted 
+          piece of art, designed to push the boundaries of what electronic music can achieve.
+        </p>
+        <p>
+          Our mission is to bridge the gap between underground experimentation and global accessibility, 
+          providing our artists with the tools and freedom to explore their most authentic sonic identities.
+        </p>
+      </section>
+
+      <section class="rich-content">
+        <h2 class="section-title">The Community</h2>
+        <p>
+          We are more than a business; we are a collective. From the intricate electronic soundscapes of artists like 
+          <strong>PertiMol</strong> to heavy-hitting club anthems, Oria Records is the common ground where technical 
+          precision meets emotional vulnerability.
+        </p>
+        <p>
+          We foster an environment of radical collaboration, encouraging our artists to share ideas, techniques, 
+          and visions. This synergy is what defines the "Oria Sound"—unpredictable, polished, and always forward-thinking.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2026 ORIA RECORDS. ESTABLISHED FOR THE ETERNAL MOMENT.
+  </footer>
+
+  <script>
+    /* HAMBURGER */
+    const burger = document.querySelector('.nav-burger');
+    const drawer = document.querySelector('.nav-drawer');
+    burger.addEventListener('click', () => {
+      const isOpen = burger.classList.toggle('open');
+      drawer.classList.toggle('open', isOpen);
+      burger.setAttribute('aria-expanded', isOpen);
+      drawer.setAttribute('aria-hidden', !isOpen);
+    });
+    drawer.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        burger.classList.remove('open');
+        drawer.classList.remove('open');
+        burger.setAttribute('aria-expanded', false);
+        drawer.setAttribute('aria-hidden', true);
+      });
+    });
+
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      nav.style.background = window.scrollY > 60 ? 'rgba(255,255,255,0.96)' : 'rgba(255,255,255,0.8)';
+    }, { passive: true });
+  </script>
+  <script src="../assets/cursor.js"></script>
+  <style>
+    /* TOAST */
+    #copy-toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px) saturate(160%);
+      -webkit-backdrop-filter: blur(10px) saturate(160%);
+      border: 1px solid var(--border, rgba(0, 0, 0, 0.08));
+      color: var(--text, #0e0e11);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      font-family: var(--font-body, 'DM Sans', sans-serif);
+      font-size: 0.85rem;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s cubic-bezier(.19, 1, .22, 1), transform 0.4s cubic-bezier(.19, 1, .22, 1);
+    }
+    #copy-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+  <div id="copy-toast">Email info@oriarecords.com copied to clipboard!</div>
+  <script>
+    if (typeof copyEmail !== 'function') {
+      function copyEmail() {
+        navigator.clipboard.writeText('info@oriarecords.com');
+        const toast = document.getElementById('copy-toast');
+        if (toast) {
+          toast.classList.add('show');
+          setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+      }
+    }
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="canonical" href="https://oriarecords.com/pertimol/" />
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PertiMol | Electronic Music Artist | Oria Records</title>
+  <meta name="description" content="Discover the unique sound of PertiMol, merging deep atmospheric soundscapes with cutting-edge electronic beats at Oria Records. Exclusive bio and artist insights.">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/cursor.css" />
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --border: rgba(0, 0, 0, 0.08);
+      --text: #0e0e11;
+      --muted: rgba(15, 15, 20, 0.55);
+      --accent: #ff3c00;
+      --font-hero: 'Syncopate', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --nav-h: 64px;
+      --ease: cubic-bezier(.19, 1, .22, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    html::-webkit-scrollbar {
+      display: none;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-weight: 300;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: .25;
+    }
+
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(1.5rem, 5vw, 4rem);
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border-bottom: 1px solid var(--border);
+      transition: background .4s;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .nav-logo img {
+      height: 34px;
+      width: auto;
+      object-fit: contain;
+      filter: none;
+      flex-shrink: 0;
+    }
+
+    .nav-logo-text {
+      font-family: var(--font-hero);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .3em;
+      color: var(--text);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-hero);
+      font-size: .58rem;
+      letter-spacing: .2em;
+      color: var(--muted);
+      text-decoration: none;
+      text-transform: uppercase;
+      position: relative;
+      padding-bottom: 2px;
+      transition: color .25s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent);
+      transition: width .35s var(--ease);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* HAMBURGER */
+    .nav-burger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      width: 36px;
+      height: 36px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      z-index: 110;
+    }
+
+    .nav-burger span {
+      display: block;
+      width: 22px;
+      height: 1px;
+      background: var(--text);
+      transition: transform .4s var(--ease), opacity .3s, width .3s var(--ease);
+      transform-origin: center;
+    }
+
+    .nav-burger.open span:nth-child(1) {
+      transform: translateY(6px) rotate(45deg);
+    }
+
+    .nav-burger.open span:nth-child(2) {
+      opacity: 0;
+      width: 0;
+    }
+
+    .nav-burger.open span:nth-child(3) {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+
+    /* MOBILE DRAWER */
+    .nav-drawer {
+      display: none;
+      position: fixed;
+      top: var(--nav-h);
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border-bottom: 1px solid var(--border);
+      padding: 2rem clamp(1.5rem, 5vw, 4rem) 2.5rem;
+      z-index: 99;
+      transform: translateY(-8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .35s var(--ease), transform .35s var(--ease);
+    }
+
+    .nav-drawer.open {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: all;
+    }
+
+    .nav-drawer ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+
+    .nav-drawer ul a {
+      font-family: var(--font-hero);
+      font-size: 1rem;
+      letter-spacing: .2em;
+      color: var(--muted);
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color .25s;
+    }
+
+    .nav-drawer ul a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 600px) {
+      .nav-links {
+        display: none;
+      }
+
+      .nav-burger {
+        display: flex;
+      }
+
+      .nav-drawer {
+        display: block;
+      }
+    }
+
+    /* PREMIUM BLOG LAYOUT */
+    .article-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding-top: var(--nav-h);
+      text-align: center;
+      position: relative;
+    }
+    
+    .hero-img {
+      display: none;
+    }
+
+    .hero {
+      background: radial-gradient(circle at center, #ffffff, var(--bg));
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+    .artist-logo-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 3rem;
+      opacity: 0;
+      animation: fadeUp 1s forwards;
+    }
+
+    .artist-logo-box img {
+      height: clamp(180px, 40vw, 380px);
+      width: auto;
+      border-radius: 60px;
+      filter: none;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+    }
+    
+    .artist-logo-box:hover img {
+      transform: scale(1.02);
+      transition: transform 0.6s var(--ease);
+    }
+
+    .artist-tag {
+      font-family: var(--font-hero);
+      font-size: 0.58rem;
+      letter-spacing: 0.4em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      display: block;
+      opacity: 0;
+      animation: fadeUp 1s 0.2s forwards;
+    }
+
+    h1 {
+      font-family: var(--font-hero);
+      font-size: clamp(3rem, 10vw, 8rem);
+      font-weight: 700;
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 1s 0.3s forwards;
+    }
+
+    .lead-text {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto;
+      opacity: 0;
+      animation: fadeUp 1s 0.5s forwards;
+    }
+
+    /* CONTENT SECTIONS */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      margin-top: 8rem;
+      padding-bottom: 8rem;
+    }
+
+    .section-title {
+      font-family: var(--font-hero);
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2rem;
+    }
+
+    .rich-content p {
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+      color: rgba(15, 15, 20, 0.78);
+    }
+
+    .rich-content em {
+      color: var(--text);
+      font-style: normal;
+      font-weight: 500;
+    }
+
+    /* CTA BUTTON */
+    .cta-section {
+      text-align: center;
+      padding: 10rem 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .cta-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.2rem 3rem;
+      background: transparent;
+      border: 1px solid rgba(0, 0, 0, 0.2);
+      color: var(--text);
+      text-decoration: none;
+      font-family: var(--font-hero);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      transition: all 0.4s var(--ease);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-button::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--accent);
+      transform: translateX(-101%);
+      transition: transform 0.4s var(--ease);
+      z-index: -1;
+    }
+
+    .cta-button:hover {
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .cta-button:hover::before {
+      transform: translateX(0);
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 4rem 0;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        height: auto;
+        min-height: 80vh;
+        padding-top: 5rem;
+        padding-bottom: 3rem;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .hero-img img {
+        object-fit: contain;
+        opacity: 0.4;
+        filter: brightness(0.6) grayscale(1);
+      }
+
+      .lead-text {
+        margin: 0 auto;
+      }
+
+      .content-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        margin-top: 4rem;
+      }
+
+      h1 {
+        font-size: clamp(2.5rem, 12vw, 4.5rem);
+        margin-bottom: 1.5rem;
+      }
+
+      .cta-section {
+        padding: 6rem 0;
+      }
+    }
+
+    /* FEATURED ALBUM SECTION */
+    .featured-album-section {
+      margin-top: 4rem;
+      padding: 6rem 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .featured-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .album-info h2 {
+      font-family: var(--font-hero);
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2rem;
+    }
+
+    .album-info p {
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+      color: rgba(15, 15, 20, 0.78);
+    }
+
+    .album-info strong {
+      color: var(--text);
+    }
+
+    /* STATIC CARD STYLES */
+    .static-card-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .static-card {
+      width: 100%;
+      max-width: 380px;
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+      transition: transform 0.4s var(--ease);
+    }
+
+    .static-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255, 60, 0, 0.2);
+    }
+
+    .card-head {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .card-art {
+      width: 100px;
+      height: 100px;
+      border-radius: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .card-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card-meta-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .card-subtitle {
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    .card-links {
+      display: flex;
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .btn-p {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      border-radius: 12px;
+      color: var(--text);
+      text-decoration: none;
+      transition: all 0.3s var(--ease);
+    }
+
+    .btn-p svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
+    .btn-p:hover {
+      background: rgba(0, 0, 0, 0.05);
+      border-color: var(--text);
+      transform: translateY(-2px);
+    }
+
+    .btn-p.apple:hover { border-color: #ff2d55; color: #ff2d55; }
+    .btn-p.ytm:hover { border-color: #ff0000; color: #ff0000; }
+
+    @media (max-width: 900px) {
+      .featured-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <a href="/" class="nav-logo">
+      <img src="../assets/blacklogo.png" alt="Oria Records logo" />
+      <span class="nav-logo-text">Oria Records</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/#releases">Releases</a></li>
+      <li><a href="../demo">Demo</a></li>
+    </ul>
+    <button class="nav-burger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="nav-drawer" aria-hidden="true">
+    <ul>
+      <li><a href="/#releases">Releases</a></li>
+      <li><a href="../demo">Demo</a></li>
+    </ul>
+  </div>
+
+  <main class="article-container">
+    <section class="hero">
+      <div class="hero-img">
+        <img src="../assets/pertimol_logo.png" alt="PertiMol in his studio">
+      </div>
+      <div class="hero-content">
+        <div class="artist-logo-box">
+          <img src="../assets/pertimol_logo.png" alt="PertiMol Logo">
+        </div>
+        <span class="artist-tag">Featured Artist</span>
+        <h1>PertiMol</h1>
+        <p class="lead-text">
+          A visionary producer merging EDM power with melodic sensitivity. 
+          With 200M+ streams, PertiMol is redefining the boundaries of contemporary electronic music.
+        </p>
+      </div>
+    </section>
+
+    <div class="content-grid">
+      <section class="rich-content">
+        <h2 class="section-title">The Artist</h2>
+        <p>
+          <strong>PertiMol</strong> is a rising musician, composer, and producer specializing in contemporary electronic music, 
+          with a sound that fuses genres such as EDM, house, and melodic electronica. With over <em>200 million accumulated streams</em> 
+          and an audience exceeding 30 million listeners, he has established himself as one of the most promising emerging figures 
+          in the current electronic scene.
+        </p>
+        <p>
+          His sound is characterized by combining EDM structures with a deep emotional charge, integrating atmospheric textures, 
+          vocal chops, and enveloping melodic lines that connect with both introspective states and the high energy of dance music. 
+          This duality has allowed him to develop a distinctive sonic identity within the genre.
+        </p>
+        <p>
+          Currently, the artist continues to develop new projects within electronic music, consolidating his evolution and 
+          positioning himself as a solid and growing force within the genre.
+        </p>
+      </section>
+
+      <section class="rich-content">
+        <h2 class="section-title">Evolution & Discography</h2>
+        <p>
+          Throughout his career, PertiMol has explored a progressive evolution towards more defined electronic productions, 
+          particularly in projects like <em>Feelings</em> (2024), where he introduced electronic elements, and solidifying his 
+          path with the <em>Alive EP</em> (2025), his first work fully focused on EDM. In this release, he incorporated influences 
+          from house and brostep, featuring singles like "Bad 4 U".
+        </p>
+        <p>
+          In 2026, he presented <strong>Hold Me Closer</strong>, his third studio album, in which he delves deeper into an 
+          electronic and experimental line, reaffirming his artistic direction towards an innovative and global sound within the EDM scene.
+        </p>
+        <p>
+          PertiMol maintains a strong presence on digital platforms, with Apple Music being one of his primary distribution channels, 
+          where he continues to expand his international reach with each new release.
+        </p>
+      </section>
+    </div>
+
+    <section class="featured-album-section">
+      <div class="featured-grid">
+        <div class="album-info">
+          <h2 class="section-title">Featured Album</h2>
+          <p>
+            <strong>Hold Me Closer</strong> is PertiMol's third studio album, featuring 12 singles that blend contemporary electronic 
+            and experimental elements. Released on <strong>March 13, 2026</strong>, the album represents a year of intensive 
+            studio production that began in late 2024.
+          </p>
+          <p>
+            Standout tracks include the single <em>"Hit Me Where It Hurts"</em>, which perfectly captures the signature 
+            PertiMol sound fans have come to love in previous hits like <em>"Lose You"</em>.
+          </p>
+        </div>
+
+        <div class="static-card-wrap">
+          <div class="static-card">
+            <div class="card-head">
+              <div class="card-art">
+                <img src="https://cdn.amuse.io/f8300c98-52ad-42cd-932c-9621a6eeb121.400x400.jpg" alt="Hold Me Closer Cover">
+              </div>
+              <div class="card-meta-info">
+                <p class="card-title">Hold Me Closer</p>
+                <p class="card-subtitle">2026 · Electronic · Album</p>
+              </div>
+            </div>
+            <div class="card-links">
+              <a href="https://music.apple.com/us/album/hold-me-closer/1865108719" class="btn-p apple" target="_blank">
+                <svg viewBox="0 0 32 32"><path d="M31.995 8.167c0-.984-.083-1.964-.318-2.922c-.422-1.745-1.417-3.078-2.906-4.057c-.766-.5-1.609-.807-2.505-.969a13.353 13.353 0 0 0-2.083-.198c-.052-.005-.109-.016-.167-.021H7.985c-.203.016-.406.026-.609.036c-.995.057-1.984.161-2.922.536c-1.781.703-3.068 1.932-3.818 3.703c-.26.599-.391 1.234-.484 1.88c-.078.521-.12 1.047-.135 1.573c0 .042-.01.083-.01.125V24.15l.031.563c.068 1.089.208 2.167.667 3.167c.865 1.891 2.318 3.135 4.313 3.734c.557.172 1.141.25 1.724.302c.74.073 1.479.083 2.219.083h14.708c.698 0 1.396-.047 2.094-.135c1.099-.141 2.13-.464 3.063-1.078a6.74 6.74 0 0 0 2.505-2.943c.25-.563.391-1.161.495-1.766c.151-.901.182-1.813.182-2.724c-.005-5.063 0-10.125-.005-15.188zm-8.563 5.317v7.615c0 .557-.078 1.104-.328 1.609c-.385.786-1.01 1.281-1.849 1.521a6.038 6.038 0 0 1-1.427.229a2.48 2.48 0 0 1-2.589-2.047a2.502 2.502 0 0 1 1.385-2.698c.427-.208.891-.333 1.354-.427c.505-.109 1.01-.208 1.51-.323c.37-.083.609-.307.682-.688c.021-.083.026-.172.026-.255v-7.26a1 1 0 0 0-.036-.245c-.052-.203-.198-.323-.406-.313c-.214.01-.422.047-.63.089c-1.016.198-2.031.401-3.042.609l-4.932.995c-.021.005-.047.016-.068.016c-.37.104-.5.271-.516.656c-.005.057 0 .115 0 .172c-.005 3.469 0 6.938-.005 10.406c0 .563-.063 1.115-.286 1.635c-.37.854-1.026 1.391-1.911 1.646a5.825 5.825 0 0 1-1.438.229c-1.276.047-2.339-.802-2.557-2.057c-.188-1.083.307-2.25 1.536-2.771c.479-.198.974-.307 1.479-.411l1.146-.234c.51-.109.776-.432.802-.953V8.187c0-.167.021-.333.057-.495c.094-.38.365-.599.729-.688c.339-.089.688-.151 1.031-.224c.979-.198 1.953-.396 2.932-.589l3.026-.615c.896-.177 1.786-.359 2.682-.536c.292-.057.589-.12.885-.141c.411-.036.698.224.74.641c.01.099.016.198.016.297v7.641z" fill="currentColor"/></svg>
+              </a>
+              <a href="https://music.youtube.com/browse/MPREb_a1tlSfQahuJ" class="btn-p ytm" target="_blank">
+                <svg viewBox="0 0 24 24"><path d="M23 12c0 6.075 -4.925 11 -11 11S1 18.075 1 12 5.925 1 12 1s11 4.925 11 11ZM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0 -10Zm-6 5a6 6 0 1 1 12 0 6 6 0 0 1 -12 0Zm9 0 -5 -3v6l5 -3Z" fill="currentColor"/></svg>
+              </a>
+              <a href="https://share.amuse.io/album/pertimol-hold-me-closer" class="btn-p plus" target="_blank">
+                <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    &copy; 2026 ORIA RECORDS. ALL RIGHTS RESERVED.
+  </footer>
+
+  <script>
+    /* HAMBURGER */
+    const burger = document.querySelector('.nav-burger');
+    const drawer = document.querySelector('.nav-drawer');
+    burger.addEventListener('click', () => {
+      const isOpen = burger.classList.toggle('open');
+      drawer.classList.toggle('open', isOpen);
+      burger.setAttribute('aria-expanded', isOpen);
+      drawer.setAttribute('aria-hidden', !isOpen);
+    });
+    drawer.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        burger.classList.remove('open');
+        drawer.classList.remove('open');
+        burger.setAttribute('aria-expanded', false);
+        drawer.setAttribute('aria-hidden', true);
+      });
+    });
+
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      nav.style.background = window.scrollY > 60 ? 'rgba(255,255,255,0.96)' : 'rgba(255,255,255,0.8)';
+    }, { passive: true });
+  </script>
+  <script src="../assets/cursor.js"></script>
+</body>
+
+</html>
